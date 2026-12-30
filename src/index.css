@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #050505;
+  --color-charcoal: #101410;
+  --color-charcoal-elevated: #141914;
+  --color-neon: #a6ff8f;
+  --color-neon-dim: #79cc64;
+  --color-warn: #e8c96b;
+  --color-ink: #f4f7f4;
+  --color-ink-muted: #a6b0a6;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #f4f7f4;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #050505;
+    color: #f4f7f4;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #a6ff8f;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle tactical neon grid surface */
+.dct-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(166, 255, 143, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(166, 255, 143, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Controlled neon green border glow */
+.dct-glow-card {
+  border: 1px solid rgba(166, 255, 143, 0.16);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dct-glow-card:hover {
+  border-color: rgba(166, 255, 143, 0.45);
+  box-shadow: 0 0 28px -8px rgba(166, 255, 143, 0.24);
+}
+
+.dct-btn-neon {
+  background-color: #a6ff8f;
+  color: #050505;
+  box-shadow: 0 0 22px -6px rgba(166, 255, 143, 0.55);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dct-btn-neon:hover {
+  background-color: #bcffaa;
+  box-shadow: 0 0 30px -4px rgba(166, 255, 143, 0.72);
+  transform: translateY(-1px);
+}
+
+.dct-btn-neon:active {
+  transform: translateY(0);
+}
+
+.dct-btn-outline {
+  border: 1px solid rgba(166, 255, 143, 0.42);
+  color: #f4f7f4;
+  background-color: rgba(16, 20, 16, 0.72);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dct-btn-outline:hover {
+  border-color: #a6ff8f;
+  background-color: rgba(166, 255, 143, 0.08);
+  box-shadow: 0 0 20px -8px rgba(166, 255, 143, 0.4);
+}
+
+@keyframes dct-boot-fill {
+  0% {
+    transform: scaleX(0.06);
+  }
+  45% {
+    transform: scaleX(0.58);
+  }
+  80% {
+    transform: scaleX(0.88);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dct-crest-pulse {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes dct-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dct-boot-bar {
+  transform-origin: left center;
+  animation: dct-boot-fill 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dct-crest-anim {
+  animation: dct-crest-pulse 2.4s ease-in-out infinite;
+}
+
+.dct-fade-up {
+  animation: dct-fade-up 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .dct-boot-bar,
+  .dct-crest-anim,
+  .dct-fade-up {
+    animation: none !important;
+  }
+}
